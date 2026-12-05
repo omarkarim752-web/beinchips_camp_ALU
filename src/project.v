@@ -16,21 +16,22 @@ module tt_um_ALU (
     input  wire       rst_n     // reset_n - low to reset
 );
     
-    
+    reg [3:0] alu_out;
+    assign alu_out = uo_out[3:0];
   // All output pins must be assigned. If not used, assign to 0.
 
-  assign uio_out = 0;
-  assign uio_oe  = 0;
-    assign uo_out[7:4]=0;
+  assign uio_out = 8'b0000_0000;
+  assign uio_oe = 8'b0000_0000;
+    assign uo_out[7:4]= 4'b0000;
     
     
     always(*)begin
         case (ui_in[7:6])
-            2'b00: uo_out[3:0]=ui_in[2:0] + ui_in[5:3];
-            2'b01: uo_out[3:0]=ui_in[2:0] - ui_in[5:3];
-            2'b10:uo_out[3:0]=ui_in[2:0] | ui_in[5:3];
-            2'b11:uo_out[3:0]=ui_in[2:0] & ui_in[5:3];
-            default:uo_out[3:0]=4'b0000;
+            2'b00: alu_out =ui_in[2:0] + ui_in[5:3];
+            2'b01: alu_out =ui_in[2:0] - ui_in[5:3];
+            2'b10:alu_out =ui_in[2:0] | ui_in[5:3];
+            2'b11:alu_out =ui_in[2:0] & ui_in[5:3];
+            default:alu_out=4'b0000;
         endcase
     end
         
