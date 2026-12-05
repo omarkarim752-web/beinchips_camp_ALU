@@ -17,7 +17,7 @@ module tt_um_ALU (
 );
     
     reg [3:0] alu_out;
-    assign alu_out = uo_out[3:0];
+    assign uo_out[3:0] = alu_out;
   // All output pins must be assigned. If not used, assign to 0.
 
   assign uio_out = 8'b0000_0000;
