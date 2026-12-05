@@ -25,7 +25,7 @@ module tt_um_ALU (
     assign uo_out[7:4]= 4'b0000;
     
     
-    always(*)begin
+    always@(*)begin
         case (ui_in[7:6])
             2'b00: alu_out =ui_in[2:0] + ui_in[5:3];
             2'b01: alu_out =ui_in[2:0] - ui_in[5:3];
