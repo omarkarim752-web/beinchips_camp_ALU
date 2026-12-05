@@ -26,11 +26,11 @@ module tt_um_ALU (
     
     always(*)begin
         case (ui_in[7:6])
-            2'b00: uo_out[2:0]=ui_in[2:0] + ui_in[5:3];
-            2'b01: uo_out[2:0]=ui_in[2:0] - ui_in[5:3];
-            2'b10:uo_out[2:0]=ui_in[2:0] | ui_in[5:3];
-            2'b11:uo_out[2:0]=ui_in[2:0] & ui_in[5:3];
-            default:uo_out[2:0]=3'b000;
+            2'b00: uo_out[3:0]=ui_in[2:0] + ui_in[5:3];
+            2'b01: uo_out[3:0]=ui_in[2:0] - ui_in[5:3];
+            2'b10:uo_out[3:0]=ui_in[2:0] | ui_in[5:3];
+            2'b11:uo_out[3:0]=ui_in[2:0] & ui_in[5:3];
+            default:uo_out[3:0]=3'b0000;
         endcase
     end
         
